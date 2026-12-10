@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2778b9">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="LDB Booth">
 <title>LDB Booth 2026 · ມ.ຄອບ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +37,9 @@ input,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
 .sidebar{display:none}
 main{flex:1;min-width:0;padding:16px 16px 120px;max-width:1240px;margin:0 auto;width:100%}
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--violet));display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;box-shadow:0 6px 16px -6px rgba(39,120,185,.7);flex:none}
+.logo{width:42px;height:42px;border-radius:12px;flex:none;box-shadow:0 6px 16px -6px rgba(88,101,242,.75);transition:transform .3s var(--ease)}
+.logo img{width:100%;height:100%;display:block}
+.logo:hover{transform:rotate(-6deg) scale(1.06)}
 .topbar h1{font-size:17px;margin:0;line-height:1.3}
 .topbar small{color:var(--ink3);font-size:12px;display:block}
 .topbar .grow{flex:1;min-width:0}
@@ -311,7 +318,7 @@ tr.total td{font-weight:800;background:#f7f9fd;border-bottom:0}
 <div class="app">
   <!-- Desktop sidebar -->
   <aside class="sidebar">
-    <div class="brand"><div class="logo">LDB</div><div><b>Booth 2026</b><small>ໜ່ວຍບໍລິການ ເມືອງຄອບ</small></div></div>
+    <div class="brand"><div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjc3OGI5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM1ODY1ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNDVmYzYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY29pbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTA4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWQxZiIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNDQwIiBjeT0iNjAiIHI9IjE2MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI0ODAiIHI9IjEyMCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iLjE4Ii8+PC9nPjxyZWN0IHg9IjE1MCIgeT0iMjIyIiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjE4MiIgcng9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTUwIiB5PSIzNTIiIHdpZHRoPSIyMTIiIGhlaWdodD0iMTYiIGZpbGw9IiMyNzc4YjkiLz48cGF0aCBkPSJNMTUwIDM2OGgyMTJ2MTZhMjAgMjAgMCAwIDEtMjAgMjBIMTcwYTIwIDIwIDAgMCAxLTIwLTIweiIgZmlsbD0iI2U2ZWRmYiIvPjxwYXRoIGQ9Ik0xNjggMTE2aDE3Nmw0NCA5NkgxMjR6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTIxMiAxMTZoNDR2OTZoLTY2ek0zMDAgMTE2aDQ0bDQ0IDk2aC02NnoiIGZpbGw9IiNmZmM5NGQiLz48cGF0aCBkPSJNMTI0IDIxMmEzMyAzMyAwIDAgMCA2NiAweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOTAgMjEyYTMzIDMzIDAgMCAwIDY2IDB6IiBmaWxsPSIjZmZjOTRkIi8+PHBhdGggZD0iTTI1NiAyMTJhMzMgMzMgMCAwIDAgNjYgMHoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzIyIDIxMmEzMyAzMyAwIDAgMCA2NiAweiIgZmlsbD0iI2ZmYzk0ZCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI5MiIgcj0iNDQiIGZpbGw9InVybCgjY29pbikiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjkyIiByPSIyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTAwIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii41Ii8+PHBhdGggZD0iTTI1NiAyNzFsNi41IDEzLjUgMTQuNSAyLTEwLjUgMTAgMi41IDE0LjUtMTMtNy0xMyA3IDIuNS0xNC41LTEwLjUtMTAgMTQuNS0yeiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik00MTAgMjYybDcgMTcgMTcgNy0xNyA3LTcgMTctNy0xNy0xNy03IDE3LTd6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xMDAgMjkybDUgMTIgMTIgNS0xMiA1LTUgMTItNS0xMi0xMi01IDEyLTV6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNzUiLz48L3N2Zz4=" alt="LDB Booth"></div><div><b>Booth 2026</b><small>ໜ່ວຍບໍລິການ ເມືອງຄອບ</small></div></div>
     <button class="side-item active" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ໜ້າຫຼັກ</button>
     <button class="side-item" data-go="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ລາຍການລູກຄ້າ</button>
     <button class="side-item" data-go="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ສະຫຼຸບ 2026</button>
@@ -322,7 +329,7 @@ tr.total td{font-weight:800;background:#f7f9fd;border-bottom:0}
 
   <main>
     <div class="topbar">
-      <div class="logo mobile-only">LDB</div>
+      <div class="logo mobile-only"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjc3OGI5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM1ODY1ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNDVmYzYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY29pbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTA4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWQxZiIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNDQwIiBjeT0iNjAiIHI9IjE2MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI0ODAiIHI9IjEyMCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iLjE4Ii8+PC9nPjxyZWN0IHg9IjE1MCIgeT0iMjIyIiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjE4MiIgcng9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTUwIiB5PSIzNTIiIHdpZHRoPSIyMTIiIGhlaWdodD0iMTYiIGZpbGw9IiMyNzc4YjkiLz48cGF0aCBkPSJNMTUwIDM2OGgyMTJ2MTZhMjAgMjAgMCAwIDEtMjAgMjBIMTcwYTIwIDIwIDAgMCAxLTIwLTIweiIgZmlsbD0iI2U2ZWRmYiIvPjxwYXRoIGQ9Ik0xNjggMTE2aDE3Nmw0NCA5NkgxMjR6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTIxMiAxMTZoNDR2OTZoLTY2ek0zMDAgMTE2aDQ0bDQ0IDk2aC02NnoiIGZpbGw9IiNmZmM5NGQiLz48cGF0aCBkPSJNMTI0IDIxMmEzMyAzMyAwIDAgMCA2NiAweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOTAgMjEyYTMzIDMzIDAgMCAwIDY2IDB6IiBmaWxsPSIjZmZjOTRkIi8+PHBhdGggZD0iTTI1NiAyMTJhMzMgMzMgMCAwIDAgNjYgMHoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzIyIDIxMmEzMyAzMyAwIDAgMCA2NiAweiIgZmlsbD0iI2ZmYzk0ZCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI5MiIgcj0iNDQiIGZpbGw9InVybCgjY29pbikiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjkyIiByPSIyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTAwIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii41Ii8+PHBhdGggZD0iTTI1NiAyNzFsNi41IDEzLjUgMTQuNSAyLTEwLjUgMTAgMi41IDE0LjUtMTMtNy0xMyA3IDIuNS0xNC41LTEwLjUtMTAgMTQuNS0yeiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik00MTAgMjYybDcgMTcgMTcgNy0xNyA3LTcgMTctNy0xNy0xNy03IDE3LTd6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xMDAgMjkybDUgMTIgMTIgNS0xMiA1LTUgMTItNS0xMi0xMi01IDEyLTV6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNzUiLz48L3N2Zz4=" alt="LDB Booth"></div>
       <div class="grow"><h1 id="pageTitle">ໜ້າຫຼັກ</h1><small id="syncTxtM">ກຳລັງໂຫຼດ…</small></div>
       <button class="icon-btn" id="btnSync" title="ໂຫຼດຂໍ້ມູນໃໝ່"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
     </div>

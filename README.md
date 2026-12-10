@@ -1,4 +1,8 @@
-# LDB Booth 2026 · ລົງການຕະຫຼາດ ມ.ຄອບ
+<p align="center"><img src="logo.svg" width="128" alt="LDB Booth logo"></p>
+
+<h1 align="center">LDB Booth 2026 · ລົງການຕະຫຼາດ ມ.ຄອບ</h1>
+
+<p align="center"><a href="https://maketingldbhox-arch.github.io/ldb-booth-khop/"><b>▶ ເປີດແອັບ</b></a></p>
 
 Web App ສຳລັບບັນທຶກຂໍ້ມູນລູກຄ້າ ງານສົມໂພດພຣະພຸດທະຣັດຕະນະມິ່ງ ມ.ຄອບ (18–20/12/2026)
 ເຊື່ອມກັບ Google Sheet **LDB Booth Data ລົງການຕະຫຼາດ ມ.ຄອບ ພະເຈົ້າໃຫຍ່** (ແຖບ `2026`, `ສະຫຼຸບ 2026`, `ລາຍການ 2026`).
