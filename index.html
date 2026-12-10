@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2778b9">
+<title>LDB Booth 2026 · ມ.ຄອບ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#2778b9; --brand-d:#1b5e96; --violet:#7c5cff; --pink:#ff5fa2; --orange:#ff9f43;
+  --green:#22c39a; --yellow:#ffc94d; --cyan:#00b8d9; --red:#ff5b6b;
+  --ink:#16213a; --ink2:#55617a; --ink3:#8a94a8; --line:#e6ebf3; --bg:#f3f6fc; --card:#fff;
+  --r:20px; --shadow:0 10px 30px -12px rgba(30,60,120,.18), 0 2px 6px rgba(30,60,120,.05);
+  --ease:cubic-bezier(.2,.9,.25,1.15);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:'Noto Sans Lao','Phetsarath OT',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;font-size:15px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(600px 400px at 0% 0%,rgba(39,120,185,.14),transparent 60%),
+  radial-gradient(500px 380px at 100% 10%,rgba(255,95,162,.10),transparent 60%),
+  radial-gradient(600px 500px at 60% 100%,rgba(124,92,255,.10),transparent 60%)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+.hide{display:none!important}
+
+/* ---------- layout ---------- */
+.app{display:flex;min-height:100vh}
+.sidebar{display:none}
+main{flex:1;min-width:0;padding:16px 16px 120px;max-width:1240px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--violet));display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;box-shadow:0 6px 16px -6px rgba(39,120,185,.7);flex:none}
+.topbar h1{font-size:17px;margin:0;line-height:1.3}
+.topbar small{color:var(--ink3);font-size:12px;display:block}
+.topbar .grow{flex:1;min-width:0}
+.icon-btn{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn svg{width:20px;height:20px}
+.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.bottomnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:68px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 12px 40px -10px rgba(22,33,58,.35);display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;z-index:40}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink3);font-weight:600;padding:6px 0;transition:color .2s}
+.nav-item svg{width:22px;height:22px;transition:transform .3s var(--ease)}
+.nav-item.active{color:var(--brand)}
+.nav-item.active svg{transform:translateY(-2px) scale(1.12)}
+.fab{width:62px;height:62px;margin:-30px auto 0;border-radius:22px;background:linear-gradient(135deg,var(--brand),var(--violet) 55%,var(--pink));color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(124,92,255,.8);transition:transform .25s var(--ease)}
+.fab:active{transform:scale(.88) rotate(90deg)}
+.fab svg{width:28px;height:28px}
+
+@media (min-width:960px){
+  .bottomnav{display:none}
+  .sidebar{display:flex;flex-direction:column;gap:6px;width:260px;flex:none;position:sticky;top:0;height:100vh;padding:22px 16px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border-right:1px solid var(--line)}
+  .sidebar .brand{display:flex;gap:12px;align-items:center;margin-bottom:22px;padding:0 6px}
+  .sidebar .brand b{display:block;font-size:15px;line-height:1.3}
+  .sidebar .brand small{color:var(--ink3);font-size:12px}
+  .side-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-weight:600;color:var(--ink2);transition:all .2s}
+  .side-item svg{width:20px;height:20px}
+  .side-item:hover{background:#eef3fb}
+  .side-item.active{background:linear-gradient(135deg,rgba(39,120,185,.12),rgba(124,92,255,.12));color:var(--brand)}
+  .side-add{margin-top:14px;padding:14px;border-radius:16px;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--brand),var(--violet) 55%,var(--pink));box-shadow:0 12px 26px -10px rgba(124,92,255,.8);display:flex;gap:8px;align-items:center;justify-content:center;transition:transform .2s var(--ease)}
+  .side-add:hover{transform:translateY(-2px)}
+  .side-foot{margin-top:auto;font-size:12px;color:var(--ink3);padding:6px}
+  main{padding:26px 30px 40px}
+  .topbar .mobile-only{display:none}
+}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.active{display:block;animation:viewIn .45s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.card h3{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+.card h3 .pill{margin-left:auto}
+.grid{display:grid;gap:14px}
+.mt{margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#eef3fb;color:var(--brand)}
+.muted{color:var(--ink3);font-size:13px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px;color:#fff;background:linear-gradient(135deg,#2778b9 0%,#5865f2 55%,#c95cd8 85%,#ff7aa8 100%);box-shadow:0 18px 40px -18px rgba(88,101,242,.75)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13)}
+.hero::before{width:220px;height:220px;right:-60px;top:-80px}
+.hero::after{width:140px;height:140px;right:70px;bottom:-70px;background:rgba(255,201,77,.28)}
+.hero small{opacity:.85;font-size:12px;font-weight:600;letter-spacing:.3px}
+.hero h2{margin:4px 0 12px;font-size:20px;line-height:1.35;max-width:640px;position:relative;z-index:1}
+.hero .days{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.dchip{padding:7px 13px;border-radius:12px;background:rgba(255,255,255,.18);font-weight:700;font-size:13px;transition:all .25s var(--ease);border:1.5px solid transparent}
+.dchip.on{background:#fff;color:var(--brand)}
+.dchip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:6px;vertical-align:1px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,77,.8)}50%{box-shadow:0 0 0 6px rgba(255,201,77,0)}}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;position:relative;z-index:1}
+.hs{background:rgba(255,255,255,.16);border-radius:16px;padding:10px 12px}
+.hs b{display:block;font-size:20px;line-height:1.2}
+.hs span{font-size:11.5px;opacity:.9}
+.hero-add{position:relative;z-index:1;margin-top:16px;width:100%;padding:13px;border-radius:16px;background:#fff;color:var(--brand);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4);transition:transform .2s var(--ease)}
+.hero-add:active{transform:scale(.97)}
+@media (min-width:960px){.hero{padding:28px 30px}.hero h2{font-size:24px}.hero-add{width:auto;padding:13px 26px;display:inline-flex}}
+
+/* segmented */
+.seg{display:flex;gap:6px;background:#e9eef7;padding:5px;border-radius:14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1;white-space:nowrap;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px;color:var(--ink2);transition:all .25s var(--ease)}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:0 4px 10px -4px rgba(30,60,120,.3)}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1150px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{position:relative;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow);overflow:hidden;animation:pop .5s var(--ease) both}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.09}
+.kpi .top{display:flex;align-items:center;gap:10px}
+.ring{width:58px;height:58px;flex:none;position:relative}
+.ring svg{width:58px;height:58px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:#eef2f8}
+.ring .fg{stroke:var(--c);stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--c)}
+.kpi .lbl{font-size:12.5px;color:var(--ink2);font-weight:600;line-height:1.35}
+.kpi .val{font-size:21px;font-weight:800;line-height:1.2;margin-top:8px;word-break:break-all}
+.kpi .sub{font-size:11.5px;color:var(--ink3)}
+.kpi .sub b{color:var(--ink2)}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
+
+.two{display:grid;gap:14px}
+.two>*{min-width:0}
+@media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+
+/* leaderboard */
+.lb-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.lb-row:last-child{border:0}
+.av{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none;font-size:15px}
+.lb-row .nm{flex:1;min-width:0}
+.lb-row .nm b{display:block;font-size:14px}
+.lb-row .nm span{font-size:12px;color:var(--ink3)}
+.lb-row .sc{text-align:right;font-weight:800}
+.lb-row .sc small{display:block;font-weight:500;font-size:11px;color:var(--ink3)}
+.medal{font-size:18px;width:22px;text-align:center}
+
+/* gift bars */
+.gift{margin:10px 0}
+.gift .h{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
+.gift .h span{color:var(--ink3);font-weight:500}
+.bar{height:10px;border-radius:99px;background:#eef2f8;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1s var(--ease)}
+
+/* records list */
+.rec{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#fff;box-shadow:var(--shadow);margin-bottom:10px;cursor:pointer;transition:transform .2s var(--ease);animation:pop .4s var(--ease) both}
+.rec:active{transform:scale(.98)}
+.rec .info{flex:1;min-width:0}
+.rec .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.rec .info span{font-size:12px;color:var(--ink3)}
+.rec .amt{text-align:right;font-weight:800;font-size:14px;white-space:nowrap}
+.rec .amt small{display:block;font-weight:600;font-size:11px}
+.tag{display:inline-block;padding:1px 8px;border-radius:7px;font-size:11px;font-weight:700;margin-right:4px}
+.flags{display:flex;gap:4px;justify-content:flex-end;margin-top:3px}
+.flag{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#eef3fb;color:var(--brand)}
+.searchbar{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:0 14px;box-shadow:var(--shadow);margin-bottom:12px}
+.searchbar svg{width:18px;height:18px;color:var(--ink3);flex:none}
+.searchbar input{border:0;outline:0;flex:1;padding:13px 0;background:none}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{white-space:nowrap;padding:7px 13px;border-radius:12px;background:#fff;font-size:13px;font-weight:700;color:var(--ink2);box-shadow:var(--shadow);transition:all .2s var(--ease)}
+.fchip.on{background:var(--brand);color:#fff}
+.empty{text-align:center;padding:40px 10px;color:var(--ink3)}
+.empty .big{font-size:44px}
+.list-grid{display:block}
+@media (min-width:960px){.list-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+
+/* summary tables */
+.sec{margin-bottom:14px}
+.tbl-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;min-width:420px}
+th{background:#f1f5fb;color:var(--ink2);font-weight:700;text-align:right;padding:9px 10px;white-space:nowrap}
+th:first-child{text-align:left;border-radius:10px 0 0 10px}
+th:last-child{border-radius:0 10px 10px 0}
+td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+td:first-child{text-align:left;font-weight:600;white-space:normal;min-width:130px}
+tr.total td{font-weight:800;background:#f7f9fd;border-bottom:0}
+.neg{color:var(--red)} .pos{color:var(--green)}
+.msg{background:#f7f9fd;border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.msg pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 10px;font-size:13.5px}
+.msg .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:13px;font-weight:700;font-size:14px;transition:transform .2s var(--ease),opacity .2s}
+.btn:active{transform:scale(.95)}
+.btn svg{width:17px;height:17px}
+.btn-p{background:linear-gradient(135deg,var(--brand),var(--violet));color:#fff;box-shadow:0 8px 18px -8px rgba(39,120,185,.8)}
+.btn-g{background:#eef3fb;color:var(--brand)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-d{background:#ffeef0;color:var(--red)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.check:last-child{border:0}
+.check .badge{margin-left:auto;font-weight:800;padding:2px 10px;border-radius:99px;font-size:12px}
+.ok{background:#e4f8f1;color:#0f9b72} .bad{background:#ffeef0;color:var(--red)}
+
+/* skeleton */
+.sk{background:linear-gradient(90deg,#e9eef6 25%,#f5f8fc 50%,#e9eef6 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:16px}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;visibility:hidden;transition:visibility 0s .45s}
+.modal.open{visibility:visible;transition:none}
+.modal .backdrop{position:absolute;inset:0;background:rgba(18,26,48,.45);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+.modal .sheet{position:relative;width:100%;max-width:560px;max-height:92vh;background:#fff;border-radius:28px 28px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .45s var(--ease);box-shadow:0 -20px 60px -20px rgba(0,0,0,.35);padding-bottom:env(safe-area-inset-bottom)}
+.modal.open{pointer-events:auto}
+.modal.open .backdrop{opacity:1}
+.modal.open .sheet{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:#dde3ee;margin:10px auto 0;flex:none}
+@media (min-width:700px){
+  .modal{align-items:center;padding:20px}
+  .modal .sheet{border-radius:28px;transform:scale(.9) translateY(20px);opacity:0;transition:transform .4s var(--ease),opacity .25s}
+  .modal.open .sheet{transform:none;opacity:1}
+  .grab{display:none}
+}
+.m-head{display:flex;align-items:center;gap:10px;padding:14px 20px 6px;flex:none}
+.m-head h2{margin:0;font-size:18px;flex:1}
+.m-close{width:36px;height:36px;border-radius:12px;background:#f1f4f9;display:grid;place-items:center}
+.m-close svg{width:18px;height:18px}
+.m-body{overflow-y:auto;padding:8px 20px 16px;flex:1;overscroll-behavior:contain}
+.m-foot{display:flex;gap:10px;padding:12px 20px 16px;border-top:1px solid var(--line);flex:none}
+.m-foot .btn{flex:1;padding:14px}
+
+/* stepper */
+.stepper{display:flex;gap:6px;padding:4px 20px 8px;flex:none}
+.stp{flex:1}
+.stp i{display:block;height:6px;border-radius:9px;background:#e9eef6;overflow:hidden;position:relative}
+.stp i::after{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--brand),var(--violet));border-radius:9px;transition:width .45s var(--ease)}
+.stp.done i::after,.stp.on i::after{width:100%}
+.stp span{display:block;font-size:11px;font-weight:700;color:var(--ink3);margin-top:4px}
+.stp.on span{color:var(--brand)}
+.step{display:none}
+.step.on{display:block;animation:slideIn .4s var(--ease)}
+.step.on.back{animation:slideBack .4s var(--ease)}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+
+.fld{margin:14px 0}
+.fld>label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;margin-bottom:8px;color:var(--ink)}
+.fld>label em{font-style:normal;color:var(--red)}
+.fld>label small{font-weight:500;color:var(--ink3);margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:13px;background:#f1f4f9;font-weight:700;font-size:13.5px;color:var(--ink2);border:2px solid transparent;transition:all .22s var(--ease);display:inline-flex;align-items:center;gap:7px}
+.chip:active{transform:scale(.93)}
+.chip.on{background:#fff;border-color:var(--brand);color:var(--brand);box-shadow:0 6px 14px -8px rgba(39,120,185,.7)}
+.chip .av{width:26px;height:26px;border-radius:9px;font-size:12px}
+.chip .cnt{font-size:11px;font-weight:700;padding:0 6px;border-radius:6px;background:#e4ebf5;color:var(--ink2)}
+.chip .star{font-size:11px;color:#b07800;background:#fff3cf;padding:0 6px;border-radius:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;padding:14px 12px;border-radius:18px;background:#f6f8fc;border:2px solid transparent;transition:all .25s var(--ease);position:relative;overflow:hidden}
+.tile .em{font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tc);margin-bottom:8px;box-shadow:0 6px 14px -6px var(--tc)}
+.tile b{display:block;font-size:13.5px;line-height:1.35}
+.tile span{font-size:11.5px;color:var(--ink3)}
+.tile.on{background:#fff;border-color:var(--tc);box-shadow:0 10px 22px -12px var(--tc);transform:translateY(-2px)}
+.tile.on::after{content:"✓";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--tc);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;animation:pop .3s var(--ease)}
+.inp{width:100%;padding:13px 14px;border-radius:14px;border:2px solid #e6ebf3;background:#fbfcfe;outline:0;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(39,120,185,.12);background:#fff}
+.inp.err{border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.money{position:relative}
+.money .inp{font-size:26px;font-weight:800;padding:14px 70px 14px 16px;letter-spacing:.3px}
+.money .cur{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--brand);background:#eef3fb;padding:4px 10px;border-radius:10px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{padding:6px 10px;border-radius:10px;background:#eef3fb;color:var(--brand);font-weight:700;font-size:12.5px}
+.quick button:active{transform:scale(.92)}
+.kipbox{margin-top:10px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#eef6ff,#f4efff);font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kipbox b{color:var(--brand)}
+.kipbox.warn{background:#fff6e6;color:#9a6200}
+.toggles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tg{padding:12px 6px;border-radius:16px;background:#f6f8fc;border:2px solid transparent;text-align:center;transition:all .25s var(--ease)}
+.tg .em{font-size:22px;display:block}
+.tg b{font-size:12.5px}
+.tg .sw{display:block;margin:6px auto 0;width:34px;height:20px;border-radius:99px;background:#d8dfeb;position:relative;transition:background .25s}
+.tg .sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .3s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on{background:#fff;border-color:var(--green)}
+.tg.on .sw{background:var(--green)}
+.tg.on .sw::after{transform:translateX(14px)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12.5px;color:var(--ink3);margin-top:6px}
+.note-box{padding:10px 14px;border-radius:14px;background:#f1f5fb;font-size:13px;color:var(--ink2)}
+
+/* success */
+.success{text-align:center;padding:24px 6px 10px}
+.success svg{width:96px;height:96px}
+.success .c1{stroke:var(--green);stroke-width:5;fill:none;stroke-dasharray:283;stroke-dashoffset:283;animation:draw .7s ease forwards}
+.success .c2{stroke:var(--green);stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .45s .55s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success h3{font-size:21px;margin:10px 0 4px}
+
+/* detail */
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl div{background:#f6f8fc;border-radius:14px;padding:10px 12px;min-width:0}
+.dl div.full{grid-column:1/-1}
+.dl small{display:block;color:var(--ink3);font-size:11.5px;font-weight:600}
+.dl b{font-size:14px;word-break:break-word}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px);opacity:0;background:#16213a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:90;transition:all .35s var(--ease);max-width:90vw;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--red)}
+@media (min-width:960px){#toast{bottom:30px}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+.mode{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:6px;background:#eef3fb;color:var(--brand)}
+.mode.demo{background:#fff3cf;color:#9a6200}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Desktop sidebar -->
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">LDB</div><div><b>Booth 2026</b><small>ໜ່ວຍບໍລິການ ເມືອງຄອບ</small></div></div>
+    <button class="side-item active" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ໜ້າຫຼັກ</button>
+    <button class="side-item" data-go="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ລາຍການລູກຄ້າ</button>
+    <button class="side-item" data-go="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ສະຫຼຸບ 2026</button>
+    <button class="side-item" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>ລາຍງານປະຈຳວັນ</button>
+    <button class="side-add" data-add><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>ບັນທຶກລູກຄ້າໃໝ່</button>
+    <div class="side-foot"><span id="modeTag" class="mode">—</span><br><span id="syncTxt">ກຳລັງໂຫຼດ…</span></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="logo mobile-only">LDB</div>
+      <div class="grow"><h1 id="pageTitle">ໜ້າຫຼັກ</h1><small id="syncTxtM">ກຳລັງໂຫຼດ…</small></div>
+      <button class="icon-btn" id="btnSync" title="ໂຫຼດຂໍ້ມູນໃໝ່"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+    </div>
+
+    <!-- HOME -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <small>LDB · ໜ່ວຍບໍລິການ ເມືອງຄອບ · ສາຂານ້ອຍ ບໍ່ແກ້ວ</small>
+        <h2 id="heroTitle">ລົງການຕະຫຼາດ 2026</h2>
+        <div class="days" id="heroDays"></div>
+        <div class="hero-stats" id="heroStats"></div>
+        <button class="hero-add" data-add><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>ບັນທຶກລູກຄ້າໃໝ່</button>
+      </div>
+
+      <div class="mt" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0;font-size:16px;flex:1;min-width:160px">ຜົນງານທຽບເປົ້າໝາຍ</h3>
+      </div>
+      <div class="seg mt" id="kpiSeg"></div>
+      <div class="kpis mt" id="kpis"></div>
+
+      <div class="two mt">
+        <div class="card"><h3>🏆 ຜົນງານພະນັກງານ</h3><div id="leader"></div></div>
+        <div class="card"><h3>🎁 ເຄື່ອງຊຳລ້ວຍ <span class="pill" id="giftLeft"></span></h3><div id="gifts"></div></div>
+      </div>
+      <div class="card mt"><h3>🕒 ບັນທຶກລ່າສຸດ <button class="pill" data-go="list" style="cursor:pointer">ເບິ່ງທັງໝົດ →</button></h3><div id="recent"></div></div>
+    </section>
+
+    <!-- LIST -->
+    <section class="view" id="view-list">
+      <div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" placeholder="ຄົ້ນຫາ ຊື່, ເບີໂທ, ເລກບັນຊີ, ບ້ານ…"></div>
+      <div class="filters" id="fDay"></div>
+      <div class="filters" id="fStaff"></div>
+      <div class="muted" id="listCount" style="margin:2px 4px 10px"></div>
+      <div class="list-grid" id="list"></div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="view" id="view-summary">
+      <div id="summary"></div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view" id="view-report">
+      <div class="card"><h3>💬 ຂໍ້ຄວາມລາຍງານປະຈຳວັນ</h3><div class="muted" style="margin:-6px 0 12px">ສຳເນົາ ຫຼື ສົ່ງເຂົ້າກຸ່ມ WhatsApp ຂອງຄະນະສາຂາໄດ້ເລີຍ</div><div id="msgs"></div></div>
+      <div class="card mt"><h3>✅ ກວດຄວາມຄົບຖ້ວນຂອງຂໍ້ມູນ</h3><div id="checks"></div></div>
+    </section>
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="bottomnav">
+    <button class="nav-item active" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ໜ້າຫຼັກ</button>
+    <button class="nav-item" data-go="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ລາຍການ</button>
+    <button class="fab" data-add aria-label="ເພີ່ມ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="nav-item" data-go="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ສະຫຼຸບ</button>
+    <button class="nav-item" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>ລາຍງານ</button>
+  </nav>
+</div>
+
+<!-- FORM MODAL -->
+<div class="modal" id="mForm">
+  <div class="backdrop" data-close></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="m-head"><h2 id="fTitle">ບັນທຶກລູກຄ້າໃໝ່</h2><button class="m-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="stepper" id="stepper">
+      <div class="stp on"><i></i><span>1 · ທົ່ວໄປ</span></div>
+      <div class="stp"><i></i><span>2 · ບັນຊີ & ເງິນ</span></div>
+      <div class="stp"><i></i><span>3 · ລູກຄ້າ</span></div>
+    </div>
+    <div class="m-body" id="fBody">
+      <div class="step on" data-step="0">
+        <div class="fld"><label>ວັນທີ <em>*</em></label><div class="chips" id="cDate"></div></div>
+        <div class="fld"><label>ຊ່ວງເວລາ <em>*</em></label><div class="chips" id="cPeriod"></div></div>
+        <div class="fld"><label>ພະນັກງານ <em>*</em></label><div class="chips" id="cStaff"></div></div>
+        <div class="fld"><label>ລາຍການ <em>*</em></label><div class="tiles" id="cTxn"></div></div>
+      </div>
+      <div class="step" data-step="1">
+        <div class="fld"><label>ປະເພດລູກຄ້າ</label><div class="seg" id="cCust"></div></div>
+        <div id="moneyBlock">
+          <div class="fld"><label>ປະເພດບັນຊີ <em id="accReq">*</em></label><div class="chips" id="cAcc"></div></div>
+          <div class="fld"><label>ສະກຸນເງິນ <em class="amtReq">*</em></label><div class="seg" id="cCur"></div></div>
+          <div class="fld"><label>ຈຳນວນເງິນ <em class="amtReq">*</em><small>ໃສ່ຕົວເລກເທົ່ານັ້ນ</small></label>
+            <div class="money"><input class="inp" id="iAmount" inputmode="decimal" autocomplete="off" placeholder="0"><span class="cur" id="curLbl">LAK</span></div>
+            <div class="quick" id="quick"></div>
+            <div class="kipbox" id="kipbox"></div>
+          </div>
+        </div>
+        <div class="note-box hide" id="noMoneyNote">ລາຍການນີ້ບໍ່ຈຳເປັນຕ້ອງໃສ່ຍອດເງິນ. <button class="pill" id="showMoney" style="cursor:pointer">+ ໃສ່ຍອດເງິນ</button></div>
+        <div class="fld"><label>ບໍລິການເສີມ <small>ໝາຍໃນແຖວດຽວກັນ</small></label>
+          <div class="toggles">
+            <button class="tg" data-tg="atm"><span class="em">💳</span><b>ບັດ ATM</b><span class="sw"></span></button>
+            <button class="tg" data-tg="trust"><span class="em">🛡️</span><b>LDB Trust</b><span class="sw"></span></button>
+            <button class="tg" data-tg="qr"><span class="em">📱</span><b>QR Trust Pay</b><span class="sw"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="fld"><label>ຊື່ລູກຄ້າ / ຮ້ານ <em>*</em></label><input class="inp" id="iName" placeholder="ເຊັ່ນ: ທ. ສົມພອນ / ຮ້ານ ນາງ ແກ້ວ"></div>
+        <div class="row2">
+          <div class="fld" style="margin-top:0"><label>ເບີໂທ</label><input class="inp" id="iPhone" inputmode="tel" placeholder="020 xxxx xxxx"></div>
+          <div class="fld" style="margin-top:0"><label>ບ້ານ</label><input class="inp" id="iVillage" placeholder="ຊື່ບ້ານ"></div>
+        </div>
+        <div class="fld" style="margin-top:0"><label>ເລກບັນຊີ <em id="accNoReq">*</em></label><input class="inp" id="iAcc" inputmode="numeric" placeholder="ເລກບັນຊີ"></div>
+        <div class="fld"><label>ເຄື່ອງຊຳລ້ວຍທີ່ມອບ <small id="giftHint"></small></label><div class="chips" id="cGift"></div></div>
+        <div class="fld"><label>ໝາຍເຫດ</label><textarea class="inp" id="iNote" rows="2" placeholder="(ຖ້າມີ)"></textarea></div>
+      </div>
+      <div class="step" data-step="3">
+        <div class="success">
+          <svg viewBox="0 0 100 100"><circle class="c1" cx="50" cy="50" r="45"/><path class="c2" d="M30 52l13 13 27-29"/></svg>
+          <h3>ບັນທຶກສຳເລັດ! 🎉</h3>
+          <div class="muted" id="successTxt"></div>
+        </div>
+      </div>
+    </div>
+    <div class="m-foot" id="fFoot">
+      <button class="btn btn-g" id="bBack">← ກັບຄືນ</button>
+      <button class="btn btn-p" id="bNext">ຕໍ່ໄປ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal" id="mDetail">
+  <div class="backdrop" data-close></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="m-head"><h2 id="dTitle">ລາຍລະອຽດ</h2><button class="m-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="m-body"><div class="dl" id="dBody"></div></div>
+    <div class="m-foot"><button class="btn btn-d" id="bDel">🗑 ລຶບ</button><button class="btn btn-p" id="bEdit">✏️ ແກ້ໄຂ</button></div>
+  </div>
+</div>
+
+<!-- SETUP / PIN MODAL -->
+<div class="modal" id="mSetup">
+  <div class="backdrop"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="m-head"><h2 id="sTitle">ເຊື່ອມຕໍ່ Google Sheet</h2></div>
+    <div class="m-body">
+      <div id="sUrlBox">
+        <p class="muted" style="margin-top:0">ວາງ URL Web App ຂອງ Google Apps Script (ລົງທ້າຍດ້ວຍ <b>/exec</b>) ເພື່ອໃຫ້ໜ້ານີ້ອ່ານ-ບັນທຶກ Sheet ໄດ້.</p>
+        <input class="inp" id="sUrl" placeholder="https://script.google.com/macros/s/…/exec">
+      </div>
+      <div id="sPinBox" class="hide">
+        <p class="muted" style="margin-top:0">ໃສ່ລະຫັດ PIN ເພື່ອເຂົ້າໃຊ້ລະບົບ</p>
+        <input class="inp" id="sPin" inputmode="numeric" type="password" placeholder="PIN" style="font-size:22px;letter-spacing:6px;text-align:center">
+      </div>
+    </div>
+    <div class="m-foot"><button class="btn btn-g" id="sDemo">ເບິ່ງຕົວຢ່າງ</button><button class="btn btn-p" id="sOk">ເຊື່ອມຕໍ່</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =====================================================================
+   ຕັ້ງຄ່າ: ຖ້າເປີດຜ່ານ GitHub Pages ໃຫ້ໃສ່ URL /exec ຂອງ Apps Script ທີ່ນີ້
+   (ຫຼື ເປີດໜ້າດ້ວຍ ?api=URL ເທື່ອດຽວ ລະບົບຈະຈື່ໄວ້)
+   ===================================================================== */
+const API_URL = '';
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = x => { if (typeof x === 'number') return x; const n = Number(String(x || '').replace(/[,\s]/g, '')); return isNaN(n) ? 0 : n; };
+const fmt = n => (Math.round(num(n) * 100) / 100).toLocaleString('en-US');
+const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+const COLORS = ['#2778b9','#ff5fa2','#7c5cff','#ff9f43','#22c39a','#00b8d9','#ef6c57'];
+const TXN_META = [
+  { em:'🆕', c:'#2778b9', d:'ເປີດບັນຊີ + ຝາກເງິນ' },
+  { em:'💰', c:'#22c39a', d:'ຝາກເຂົ້າບັນຊີທີ່ມີແລ້ວ' },
+  { em:'🛡️', c:'#7c5cff', d:'ສະໝັກແອັບ LDB Trust' },
+  { em:'📱', c:'#ff9f43', d:'ສະໝັກ QR ສຳລັບຮ້ານຄ້າ' }
+];
+const FLAGS = { LAK:'🇱🇦', THB:'🇹🇭', USD:'🇺🇸', CNY:'🇨🇳' };
+
+function toast(msg, err){
+  const t = $('#toast'); t.textContent = msg; t.className = err ? 'err show' : 'show';
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = err ? 'err' : '', 2600);
+}
+
+/* ---------------- data layer ---------------- */
+const qs = new URLSearchParams(location.search);
+if (qs.get('api')) ls.set('booth_api', qs.get('api'));
+const HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+let apiUrl = API_URL || ls.get('booth_api') || '';
+let MODE = HAS_GAS ? 'gas' : (qs.has('demo') ? 'demo' : (apiUrl ? 'http' : 'setup'));
+let PIN = ls.get('booth_pin') || '';
+
+function call(action, payload){
+  payload = payload || {};
+  if (MODE === 'demo') return Demo.call(action, payload);
+  if (MODE === 'gas') return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(new Error(e && e.message || e))).api(action, payload, PIN));
+  return fetch(apiUrl, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ action, payload, pin: PIN }) })
+    .then(r => r.json()).then(j => { if (j.error) throw new Error(j.error); return j.data; });
+}
+
+/* ---------------- state ---------------- */
+let DB = { config:null, records:[], summary:[] };
+let view = 'home', kpiDay = 'all', fDay = 'all', fStaff = 'all';
+let lastSync = null, busy = false;
+
+function apply(data){
+  DB.config = data.config; DB.records = data.records || []; DB.summary = data.summary || [];
+  lastSync = new Date(); renderAll();
+}
+
+function load(silent){
+  if (busy) return Promise.resolve();
+  busy = true; $('#btnSync').classList.add('spin');
+  if (!silent && !DB.config) skeleton();
+  return call('init').then(apply).catch(handleErr).finally(() => { busy = false; $('#btnSync').classList.remove('spin'); });
+}
+
+function handleErr(e){
+  const m = (e && e.message) || String(e);
+  if (m === 'PIN') { openSetup('pin'); return; }
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) toast('ເຊື່ອມຕໍ່ບໍ່ໄດ້ — ກວດ URL ຫຼື ອິນເຕີເນັດ', true);
+  else toast('⚠️ ' + m, true);
+}
+
+/* ---------------- derived ---------------- */
+const txnIdx = t => DB.config ? DB.config.txnTypes.indexOf(t) : -1;
+const staffColor = n => COLORS[Math.max(0, DB.config.staff.indexOf(n)) % COLORS.length];
+const rateOf = c => { const x = (DB.config.currencies || []).find(z => z.code === c); return x ? x.rate : 0; };
+const kipOf = r => r.kip || (num(r.amount) * rateOf(r.cur));
+const initial = n => String(n || '?').trim().charAt(0);
+
+function stats(recs){
+  const s = { n:recs.length, newAcc:0, qr:0, trust:0, atm:0, casaOld:0, casaNew:0, gifts:0 };
+  recs.forEach(r => {
+    const i = txnIdx(r.txn);
+    if (i === 0) { s.newAcc++; s.casaNew += kipOf(r); }
+    if (i === 1) s.casaOld += kipOf(r);
+    if (r.qr) s.qr++; if (r.trust) s.trust++; if (r.atm) s.atm++;
+    if (r.gift) s.gifts++;
+  });
+  s.casa = s.casaOld + s.casaNew;
+  return s;
+}
+
+function todayIdx(){
+  if (!DB.config) return -1;
+  const d = new Date();
+  return DB.config.days.findIndex(x => { const m = x.label.match(/(\d{1,2})\/(\d{1,2})/); return m && +m[1] === d.getDate() && +m[2] === d.getMonth() + 1; });
+}
+
+function suggestGift(f){
+  const c = DB.config; if (!c || txnIdx(f.txn) !== 0) return '';
+  const kip = num(f.amount) * rateOf(f.cur);
+  if (!kip) return '';
+  const tiers = (f.custType === c.custTypes[1] ? c.tiers.shop : c.tiers.person).slice().sort((a,b) => a.min - b.min);
+  let g = '';
+  tiers.forEach(t => { if (kip >= t.min) g = t.gift; });
+  return c.gifts.some(x => x.name === g) ? g : '';
+}
+
+/* ---------------- render ---------------- */
+function skeleton(){
+  $('#kpis').innerHTML = Array(6).fill('<div class="sk" style="height:118px"></div>').join('');
+  $('#leader').innerHTML = $('#gifts').innerHTML = $('#recent').innerHTML = '<div class="sk" style="height:140px"></div>';
+}
+
+function renderAll(){
+  const t = lastSync ? lastSync.toLocaleTimeString('lo-LA', { hour:'2-digit', minute:'2-digit' }) : '';
+  const st = 'ຊິງຄ໌ກັບ Google Sheet ' + t + ' · ' + DB.records.length + ' ລາຍການ';
+  $('#syncTxt').textContent = st; $('#syncTxtM').textContent = st;
+  const mt = $('#modeTag'); mt.textContent = { gas:'Apps Script', http:'GitHub Pages + API', demo:'DEMO (ຂໍ້ມູນຕົວຢ່າງ)' }[MODE] || MODE; mt.className = 'mode' + (MODE === 'demo' ? ' demo' : '');
+  renderHome(); renderList(); renderSummary(); renderReport();
+}
+
+function renderHome(){
+  const c = DB.config; if (!c) return;
+  $('#heroTitle').textContent = c.title || 'ລົງການຕະຫຼາດ 2026';
+  const ti = todayIdx();
+  $('#heroDays').innerHTML = c.days.map((d,i) => `<span class="dchip ${i === ti ? 'on' : ''}">${i === ti ? '<span class="dot"></span>' : ''}${esc(d.label)}</span>`).join('');
+  const todayRecs = ti >= 0 ? DB.records.filter(r => r.date === c.days[ti].label) : DB.records;
+  const s = stats(todayRecs);
+  $('#heroStats').innerHTML = `
+    <div class="hs"><b>${s.n}</b><span>${ti >= 0 ? 'ລາຍການມື້ນີ້' : 'ລາຍການທັງໝົດ'}</span></div>
+    <div class="hs"><b>${s.newAcc}</b><span>ບັນຊີເປີດໃໝ່</span></div>
+    <div class="hs"><b>${s.gifts}</b><span>ມອບຂອງຂວັນ</span></div>`;
+
+  if (kpiDay === 'init') kpiDay = ti >= 0 ? String(ti) : 'all';
+  $('#kpiSeg').innerHTML = `<button data-k="all" class="${kpiDay === 'all' ? 'on' : ''}">ລວມ 3 ມື້</button>` + c.days.map((d,i) => `<button data-k="${i}" class="${kpiDay === String(i) ? 'on' : ''}">${esc(d.label)}</button>`).join('');
+  $$('#kpiSeg button').forEach(b => b.onclick = () => { kpiDay = b.dataset.k; renderHome(); });
+
+  const recs = kpiDay === 'all' ? DB.records : DB.records.filter(r => r.date === c.days[+kpiDay].label);
+  const k = stats(recs);
+  const tg = kpiDay === 'all' ? c.targetTotal : c.days[+kpiDay].target;
+  const y25 = c.result2025;
+  const items = [
+    { l:'ບັນຊີເປີດໃໝ່', v:k.newAcc, t:tg.newAcc, y:y25.newAcc, c:'#2778b9', u:'ບັນຊີ' },
+    { l:'LDB Trust', v:k.trust, t:tg.trust, y:y25.trust, c:'#7c5cff', u:'ຄົນ' },
+    { l:'QR Trust Pay', v:k.qr, t:tg.qr, y:y25.qr, c:'#ff9f43', u:'ຮ້ານ' },
+    { l:'CASA ລວມ (ກີບ)', v:k.casa, t:tg.casaOld + tg.casaNew, y:y25.casaOld + y25.casaNew, c:'#ff5fa2', money:true },
+    { l:'CASA ມອບເຂົ້າບັນຊີເກົ່າ', v:k.casaOld, t:tg.casaOld, y:y25.casaOld, c:'#22c39a', money:true },
+    { l:'CASA ເປີດບັນຊີໃໝ່', v:k.casaNew, t:tg.casaNew, y:y25.casaNew, c:'#00b8d9', money:true },
+    { l:'ບັດ ATM', v:k.atm, t:0, y:y25.atm, c:'#ef6c57', u:'ໃບ' },
+    { l:'ລູກຄ້າທັງໝົດ', v:k.n, t:0, y:0, c:'#5865f2', u:'ຄົນ' }
+  ];
+  const C = 2 * Math.PI * 25;
+  $('#kpis').innerHTML = items.map((it, i) => {
+    const pct = it.t ? Math.round(it.v / it.t * 100) : null;
+    const off = C - C * Math.min(1, pct == null ? (it.v ? 1 : 0) : pct / 100);
+    return `<div class="kpi" style="--c:${it.c};animation-delay:${i * 45}ms">
+      <div class="top"><div class="ring"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${off}"/></svg><span>${pct == null ? '—' : pct + '%'}</span></div>
+      <div class="lbl">${it.l}</div></div>
+      <div class="val">${fmt(it.v)}</div>
+      <div class="sub">${it.t ? 'ເປົ້າ <b>' + fmt(it.t) + '</b>' : 'ບໍ່ມີເປົ້າ'}${it.y && kpiDay === 'all' ? ' · ປີ 2025: ' + fmt(it.y) : ''}</div>
+    </div>`;
+  }).join('');
+  requestAnimationFrame(() => setTimeout(() => $$('#kpis .fg').forEach(el => el.style.strokeDashoffset = el.dataset.off), 60));
+
+  // leaderboard
+  const by = c.staff.map(n => { const st = stats(DB.records.filter(r => r.staff === n)); return { n, st }; })
+    .sort((a,b) => b.st.newAcc - a.st.newAcc || b.st.casa - a.st.casa || b.st.n - a.st.n);
+  const medals = ['🥇','🥈','🥉'];
+  $('#leader').innerHTML = by.map((x,i) => `<div class="lb-row"><span class="medal">${x.st.n ? (medals[i] || '') : ''}</span>
+    <div class="av" style="background:${staffColor(x.n)}">${esc(initial(x.n))}</div>
+    <div class="nm"><b>${esc(x.n)}</b><span>${x.st.n} ລາຍການ · Trust ${x.st.trust} · QR ${x.st.qr} · ATM ${x.st.atm}</span></div>
+    <div class="sc">${x.st.newAcc} <small>ບັນຊີໃໝ່</small><small>${fmt(x.st.casa)} ກີບ</small></div></div>`).join('');
+
+  // gifts
+  const grads = [['#2778b9','#5aa7e6'],['#ff5fa2','#ff9bc6'],['#7c5cff','#b3a1ff'],['#ff9f43','#ffc88f'],['#22c39a','#7ae3c4']];
+  let left = 0, total = 0;
+  $('#gifts').innerHTML = c.gifts.map((g,i) => {
+    const used = DB.records.filter(r => r.gift === g.name).length;
+    const rem = g.qty - used; left += rem; total += g.qty;
+    const p = g.qty ? Math.min(100, used / g.qty * 100) : 0;
+    return `<div class="gift"><div class="h">${esc(g.name)} <span>ມອບ ${used} / ${g.qty} ${esc(g.unit)} · ເຫຼືອ <b style="color:${rem <= 2 ? 'var(--red)' : 'var(--ink)'}">${rem}</b></span></div>
+      <div class="bar"><i style="width:0;--c1:${grads[i % 5][0]};--c2:${grads[i % 5][1]}" data-w="${p}%"></i></div></div>`;
+  }).join('');
+  $('#giftLeft').textContent = 'ເຫຼືອ ' + left + ' / ' + total;
+  setTimeout(() => $$('#gifts .bar i').forEach(el => el.style.width = el.dataset.w), 80);
+
+  const rec = DB.records.slice().sort((a,b) => b.row - a.row).slice(0, 5);
+  $('#recent').innerHTML = rec.length ? rec.map(recHTML).join('') : emptyHTML('ຍັງບໍ່ມີລາຍການ — ກົດ “ບັນທຶກລູກຄ້າໃໝ່” ເພື່ອເລີ່ມ');
+  bindRecs('#recent');
+}
+
+function emptyHTML(t){ return `<div class="empty"><div class="big">🗂️</div>${esc(t)}</div>`; }
+
+function recHTML(r){
+  const i = txnIdx(r.txn), m = TXN_META[i] || { em:'•', c:'#8a94a8' };
+  const amt = r.amount !== '' && r.amount != null && num(r.amount) ? `${fmt(r.amount)} <span style="color:var(--ink3);font-weight:600">${esc(r.cur)}</span>` : '';
+  return `<div class="rec" data-row="${r.row}">
+    <div class="av" style="background:${staffColor(r.staff)}">${esc(initial(r.staff))}</div>
+    <div class="info"><b>${esc(r.name || '(ບໍ່ມີຊື່)')}</b>
+      <span><span class="tag" style="background:${m.c}1f;color:${m.c}">${m.em} ${esc(r.txn)}</span></span><br>
+      <span>${esc(r.date)} · ${esc((r.period || '').split(' ')[0])} · ${esc(r.staff)}${r.village ? ' · ບ.' + esc(r.village) : ''}</span></div>
+    <div class="amt">${amt}${r.gift ? `<small style="color:#b07800">🎁 ${esc(r.gift)}</small>` : ''}
+      <div class="flags">${r.atm ? '<span class="flag">ATM</span>' : ''}${r.trust ? '<span class="flag">Trust</span>' : ''}${r.qr ? '<span class="flag">QR</span>' : ''}</div></div>
+  </div>`;
+}
+function bindRecs(sel){ $$(sel + ' .rec').forEach(el => el.onclick = () => openDetail(+el.dataset.row)); }
+
+function renderList(){
+  const c = DB.config; if (!c) return;
+  $('#fDay').innerHTML = [['all','ທຸກມື້']].concat(c.days.map(d => [d.label, d.label])).map(([v,l]) => `<button class="fchip ${fDay === v ? 'on' : ''}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+  $('#fStaff').innerHTML = [['all','ທຸກຄົນ']].concat(c.staff.map(s => [s, s])).concat(c.txnTypes.map(t => ['t:' + t, (TXN_META[txnIdx(t)] || {}).em + ' ' + t])).map(([v,l]) => `<button class="fchip ${fStaff === v ? 'on' : ''}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+  $$('#fDay .fchip').forEach(b => b.onclick = () => { fDay = b.dataset.v; renderList(); });
+  $$('#fStaff .fchip').forEach(b => b.onclick = () => { fStaff = b.dataset.v; renderList(); });
+  const q = $('#q').value.trim().toLowerCase();
+  const list = DB.records.filter(r => (fDay === 'all' || r.date === fDay)
+      && (fStaff === 'all' || (fStaff.startsWith('t:') ? r.txn === fStaff.slice(2) : r.staff === fStaff))
+      && (!q || [r.name, r.phone, r.acc, r.village, r.note, r.staff].join(' ').toLowerCase().includes(q)))
+    .sort((a,b) => b.row - a.row);
+  const s = stats(list);
+  $('#listCount').textContent = `${list.length} ລາຍການ · ບັນຊີໃໝ່ ${s.newAcc} · CASA ${fmt(s.casa)} ກີບ`;
+  $('#list').innerHTML = list.length ? list.map(recHTML).join('') : emptyHTML('ບໍ່ພົບລາຍການ');
+  bindRecs('#list');
+}
+
+/* ---- summary sheet ---- */
+function parseSummary(g){
+  const blank = r => !r || r.every(c => String(c).trim() === '');
+  const trim = r => { const a = r.slice(); while (a.length && String(a[a.length - 1]).trim() === '') a.pop(); return a; };
+  const out = { title:(g[0] || [])[0] || '', sub:(g[1] || [])[0] || '', secs:[] };
+  for (let i = 2; i < g.length; i++) {
+    const r = g[i]; if (blank(r)) continue;
+    const a = String(r[0]).trim();
+    if (/^\d+\.\s/.test(a) && r.slice(1).every(x => !String(x).trim())) {
+      const sec = { title:a, header:[], rows:[] }; out.secs.push(sec);
+      let j = i + 1;
+      if (j < g.length && !blank(g[j])) { sec.header = trim(g[j]); j++; }
+      while (j < g.length && !blank(g[j]) && !(/^\d+\.\s/.test(String(g[j][0]).trim()) && g[j].slice(1).every(x => !String(x).trim()))) { sec.rows.push(g[j]); j++; }
+      i = j - 1;
+    }
+  }
+  return out;
+}
+const SEC_ICON = ['📊','💱','🎁','👥','⏰','🏘️','💬','✅'];
+
+function renderSummary(){
+  const p = parseSummary(DB.summary || []);
+  if (!p.secs.length) { $('#summary').innerHTML = emptyHTML('ບໍ່ພົບຂໍ້ມູນແຖບ ສະຫຼຸບ 2026'); return; }
+  let h = `<div class="hero" style="margin-bottom:14px"><small>ແຖບ “ສະຫຼຸບ 2026” ໃນ Google Sheet</small><h2>${esc(p.title)}</h2><div style="position:relative;z-index:1;font-size:13px;opacity:.9">${esc(p.sub)}</div></div><div class="two">`;
+  p.secs.filter(s => !/^[78]\./.test(s.title)).forEach(s => {
+    const n = Math.max(s.header.length, 1);
+    const ico = SEC_ICON[(parseInt(s.title, 10) || 1) - 1] || '📄';
+    h += `<div class="card sec" style="${n > 5 ? 'grid-column:1/-1' : ''}"><h3>${ico} ${esc(s.title.replace(/^\d+\.\s*/, ''))}</h3><div class="tbl-wrap"><table>`;
+    if (s.header.length) h += '<tr>' + s.header.map(x => `<th>${esc(x)}</th>`).join('') + '</tr>';
+    s.rows.forEach(r => {
+      const cells = r.slice(0, n); while (cells.length < n) cells.push('');
+      const total = /^ລວມ/.test(String(cells[0]).trim());
+      h += `<tr class="${total ? 'total' : ''}">` + cells.map((x, ci) => {
+        let v = String(x); let cls = '';
+        if (ci > 0 && /^\(.*\)$/.test(v.trim())) cls = 'neg';
+        if (ci > 0 && /^\+/.test(v.trim())) cls = 'pos';
+        if (ci > 0 && /%/.test(s.header[ci] || '') && /\d/.test(v)) v = `<span class="pill">${esc(v)}</span>`; else v = esc(v);
+        return `<td class="${cls}">${v}</td>`;
+      }).join('') + '</tr>';
+    });
+    h += '</table></div></div>';
+  });
+  $('#summary').innerHTML = h + '</div>';
+}
+
+function renderReport(){
+  const p = parseSummary(DB.summary || []);
+  const m = p.secs.find(s => /^7\./.test(s.title)), k = p.secs.find(s => /^8\./.test(s.title));
+  $('#msgs').innerHTML = m && m.rows.length ? m.rows.map((r,i) => `<div class="msg"><span class="pill">📅 ${esc(r[0])}</span><pre>${esc(r[1])}</pre>
+      <div class="acts"><button class="btn btn-g" data-copy="${i}">📋 ສຳເນົາ</button><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(r[1] || '')}">WhatsApp</a></div></div>`).join('') : emptyHTML('ບໍ່ພົບຂໍ້ຄວາມລາຍງານ');
+  $$('#msgs [data-copy]').forEach(b => b.onclick = () => copyText(m.rows[+b.dataset.copy][1]));
+  $('#checks').innerHTML = k && k.rows.length ? k.rows.map(r => { const ok = String(r[1]).trim() === '0'; return `<div class="check"><span>${ok ? '🟢' : '🔴'}</span>${esc(r[0])}<span class="badge ${ok ? 'ok' : 'bad'}">${esc(r[1])}</span></div>`; }).join('') : emptyHTML('—');
+}
+
+function copyText(t){
+  const done = () => toast('📋 ສຳເນົາແລ້ວ');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done).catch(() => fallback());
+  else fallback();
+  function fallback(){ const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = 0; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){ toast('ສຳເນົາບໍ່ໄດ້', true); } ta.remove(); }
+}
+
+/* ---------------- navigation ---------------- */
+const TITLES = { home:'ໜ້າຫຼັກ', list:'ລາຍການລູກຄ້າ', summary:'ສະຫຼຸບ 2026', report:'ລາຍງານປະຈຳວັນ' };
+function go(v){
+  view = v;
+  $$('.view').forEach(x => x.classList.toggle('active', x.id === 'view-' + v));
+  $$('[data-go]').forEach(x => x.classList.toggle('active', x.dataset.go === v && !x.classList.contains('pill')));
+  $('#pageTitle').textContent = TITLES[v];
+  window.scrollTo({ top:0, behavior:'smooth' });
+  if (v === 'home') renderHome();
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const a = e.target.closest('[data-add]'); if (a) { openForm(); return; }
+  const c = e.target.closest('[data-close]'); if (c) closeModal(c.closest('.modal'));
+});
+$('#q').addEventListener('input', renderList);
+$('#btnSync').onclick = () => load().then(() => DB.config && toast('🔄 ອັບເດດແລ້ວ'));
+
+/* ---------------- modals ---------------- */
+function openModal(m){ m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeModal(m){ if (!m) return; m.classList.remove('open'); if (!$$('.modal.open').length) document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal.open').forEach(m => { if (m.id !== 'mSetup') closeModal(m); }); });
+
+/* ---------------- form ---------------- */
+let F = {}, step = 0, giftTouched = false, showMoneyForced = false;
+const blankForm = keep => ({
+  row:0, date: keep && keep.date || '', period: keep && keep.period || '', staff: keep && keep.staff || '',
+  txn:'', custType: DB.config.custTypes[0] || '', accType:'', cur: (DB.config.currencies[0] || {}).code || 'LAK', amount:'',
+  atm:false, trust:false, qr:false, gift:'', name:'', phone:'', acc:'', village:'', note:''
+});
+
+function openForm(rec){
+  if (!DB.config) { toast('ກຳລັງໂຫຼດຂໍ້ມູນ…'); return; }
+  closeModal($('#mDetail'));
+  if (rec) { F = Object.assign(blankForm(), rec); giftTouched = true; showMoneyForced = !!num(rec.amount); }
+  else {
+    const ti = todayIdx();
+    F = blankForm({ date: ls.get('booth_date') || (ti >= 0 ? DB.config.days[ti].label : ''), period: ls.get('booth_period') || '', staff: ls.get('booth_staff') || '' });
+    if (ti >= 0) F.date = DB.config.days[ti].label;
+    if (!DB.config.days.some(d => d.label === F.date)) F.date = '';
+    if (!DB.config.periods.includes(F.period)) F.period = '';
+    if (!DB.config.staff.includes(F.staff)) F.staff = '';
+    giftTouched = false; showMoneyForced = false;
+  }
+  $('#fTitle').textContent = rec ? 'ແກ້ໄຂລາຍການ (ແຖວ ' + rec.row + ')' : 'ບັນທຶກລູກຄ້າໃໝ່';
+  fillInputs(); renderFormChips(); setStep(0, false);
+  openModal($('#mForm'));
+}
+
+function chipGroup(el, items, val, onPick, render){
+  el.innerHTML = items.map((it, i) => { const v = typeof it === 'string' ? it : it.v; return `<button class="chip ${v === val ? 'on' : ''}" data-i="${i}">${render ? render(it) : esc(v)}</button>`; }).join('');
+  $$('#' + el.id + ' .chip').forEach(b => b.onclick = () => { const it = items[+b.dataset.i]; onPick(typeof it === 'string' ? it : it.v); });
+}
+function segGroup(el, items, val, onPick, render){
+  el.innerHTML = items.map((v,i) => `<button class="${v === val ? 'on' : ''}" data-i="${i}">${render ? render(v) : esc(v)}</button>`).join('');
+  $$('#' + el.id + ' button').forEach(b => b.onclick = () => onPick(items[+b.dataset.i]));
+}
+
+function renderFormChips(){
+  const c = DB.config;
+  chipGroup($('#cDate'), c.days.map(d => d.label), F.date, v => { F.date = v; renderFormChips(); });
+  chipGroup($('#cPeriod'), c.periods, F.period, v => { F.period = v; renderFormChips(); }, p => { const [a, ...b] = p.split(' '); return `${/ເຊົ້າ/.test(a) ? '🌅' : /ສວາຍ/.test(a) ? '☀️' : '🌙'} ${esc(a)} <span style="font-weight:500;font-size:11.5px;opacity:.75">${esc(b.join(' '))}</span>`; });
+  chipGroup($('#cStaff'), c.staff, F.staff, v => { F.staff = v; renderFormChips(); }, s => `<span class="av" style="background:${staffColor(s)}">${esc(initial(s))}</span>${esc(s)}`);
+  $('#cTxn').innerHTML = c.txnTypes.map((t,i) => { const m = TXN_META[i] || TXN_META[0]; return `<button class="tile ${t === F.txn ? 'on' : ''}" style="--tc:${m.c}" data-i="${i}"><div class="em">${m.em}</div><b>${esc(t)}</b><span>${m.d}</span></button>`; }).join('');
+  $$('#cTxn .tile').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i; F.txn = c.txnTypes[i];
+    if (i === 2) F.trust = true;
+    if (i === 3) { F.qr = true; if (c.custTypes[1]) F.custType = c.custTypes[1]; }
+    renderFormChips();
+  });
+  segGroup($('#cCust'), c.custTypes, F.custType, v => { F.custType = v; renderFormChips(); }, v => (v === c.custTypes[1] ? '🏪 ' : '👤 ') + esc(v));
+  chipGroup($('#cAcc'), c.accTypes, F.accType, v => { F.accType = v; renderFormChips(); });
+  segGroup($('#cCur'), c.currencies.map(x => x.code), F.cur, v => { F.cur = v; renderFormChips(); }, v => (FLAGS[v] || '') + ' ' + esc(v));
+  $('#curLbl').textContent = F.cur || '';
+  const qa = F.cur === 'LAK' || !F.cur ? [50000, 100000, 500000, 1000000] : F.cur === 'THB' ? [100, 500, 1000, 5000] : [10, 50, 100, 500];
+  $('#quick').innerHTML = qa.map(v => `<button data-v="${v}">+${fmt(v)}</button>`).join('') + '<button data-v="0">ລ້າງ</button>';
+  $$('#quick button').forEach(b => b.onclick = () => { const v = +b.dataset.v; F.amount = v ? num(F.amount) + v : ''; $('#iAmount').value = F.amount === '' ? '' : fmt(F.amount); onAmount(); });
+  $$('.tg').forEach(b => { b.classList.toggle('on', !!F[b.dataset.tg]); b.onclick = () => { F[b.dataset.tg] = !F[b.dataset.tg]; b.classList.toggle('on', F[b.dataset.tg]); }; });
+
+  const ti = txnIdx(F.txn);
+  const noMoney = (ti === 2 || ti === 3) && !showMoneyForced;
+  $('#moneyBlock').classList.toggle('hide', noMoney);
+  $('#noMoneyNote').classList.toggle('hide', !noMoney);
+  $$('.amtReq').forEach(e => e.classList.toggle('hide', !(ti === 0 || ti === 1)));
+  $('#accReq').classList.toggle('hide', ti !== 0);
+  $('#accNoReq').classList.toggle('hide', ti !== 0);
+  onAmount(true);
+  renderGiftChips();
+}
+
+function renderGiftChips(){
+  const c = DB.config, sug = suggestGift(F);
+  if (!giftTouched && txnIdx(F.txn) === 0) F.gift = sug;
+  const used = n => DB.records.filter(r => r.gift === n && r.row !== F.row).length;
+  const items = [{ v:'', name:'ບໍ່ມອບ' }].concat(c.gifts.map(g => ({ v:g.name, name:g.name, left:g.qty - used(g.name) })));
+  chipGroup($('#cGift'), items, F.gift, v => { F.gift = v; giftTouched = true; renderGiftChips(); },
+    it => `${it.v ? '🎁 ' : ''}${esc(it.name)}${it.left != null ? ` <span class="cnt">${it.left}</span>` : ''}${it.v && it.v === sug ? ' <span class="star">⭐ ຕາມເກນ</span>' : ''}`);
+  $('#giftHint').textContent = txnIdx(F.txn) === 0 ? (sug ? 'ຕາມເກນ: ' + sug : 'ຍອດບໍ່ຮອດເກນ') : '';
+}
+
+function onAmount(silent){
+  const kip = num(F.amount) * rateOf(F.cur);
+  const box = $('#kipbox');
+  if (F.cur && F.cur !== 'LAK' && !rateOf(F.cur)) { box.className = 'kipbox warn'; box.innerHTML = `⚠️ ຍັງບໍ່ໄດ້ໃສ່ອັດຕາແລກປ່ຽນ ${esc(F.cur)} ໃນແຖບ ລາຍການ 2026`; }
+  else { box.className = 'kipbox'; box.innerHTML = `<span>ທຽບເທົ່າ <b>${fmt(kip)}</b> ກີບ</span>${F.cur !== 'LAK' ? `<span class="muted">ອັດຕາ ${fmt(rateOf(F.cur))}</span>` : ''}`; }
+  if (!silent) renderGiftChips();
+}
+$('#iAmount').addEventListener('input', e => {
+  const raw = e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1');
+  F.amount = raw === '' ? '' : raw;
+  const [a, b] = raw.split('.');
+  e.target.value = raw === '' ? '' : (a ? Number(a).toLocaleString('en-US') : '0') + (b != null ? '.' + b : '');
+  e.target.classList.remove('err');
+  onAmount();
+});
+$('#showMoney').onclick = () => { showMoneyForced = true; renderFormChips(); };
+
+const INPUTS = { iName:'name', iPhone:'phone', iVillage:'village', iAcc:'acc', iNote:'note' };
+Object.entries(INPUTS).forEach(([id, k]) => $('#' + id).addEventListener('input', e => { F[k] = e.target.value; e.target.classList.remove('err'); }));
+function fillInputs(){
+  Object.entries(INPUTS).forEach(([id, k]) => { $('#' + id).value = F[k] || ''; $('#' + id).classList.remove('err'); });
+  $('#iAmount').value = F.amount === '' || F.amount == null ? '' : fmt(F.amount);
+}
+
+function setStep(n, back){
+  step = n;
+  $$('#fBody .step').forEach(s => { const on = +s.dataset.step === n; s.classList.toggle('on', on); s.classList.toggle('back', on && !!back); });
+  $$('#stepper .stp').forEach((s,i) => { s.classList.toggle('on', i === n); s.classList.toggle('done', i < n || n === 3); });
+  $('#fBody').scrollTop = 0;
+  const foot = $('#fFoot');
+  if (n === 3) {
+    foot.innerHTML = '<button class="btn btn-g" data-close>ປິດ</button><button class="btn btn-p" id="bMore">➕ ລູກຄ້າຕໍ່ໄປ</button>';
+    $('#bMore').onclick = () => { F = blankForm(F); giftTouched = false; showMoneyForced = false; $('#fTitle').textContent = 'ບັນທຶກລູກຄ້າໃໝ່'; fillInputs(); renderFormChips(); setStep(0); };
+    return;
+  }
+  foot.innerHTML = `<button class="btn btn-g" id="bBack">${n === 0 ? 'ຍົກເລີກ' : '← ກັບຄືນ'}</button><button class="btn btn-p" id="bNext">${n === 2 ? '💾 ບັນທຶກ' : 'ຕໍ່ໄປ →'}</button>`;
+  $('#bBack').onclick = () => n === 0 ? closeModal($('#mForm')) : setStep(n - 1, true);
+  $('#bNext').onclick = () => { if (validate(n)) n === 2 ? submit() : setStep(n + 1); };
+}
+
+function bad(el, msg){ if (el) { el.classList.remove('err'); void el.offsetWidth; el.classList.add('err'); if (el.focus && el.tagName !== 'DIV') el.focus(); } toast(msg, true); return false; }
+function shakeGroup(id, msg){ const el = $('#' + id); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'shake .4s'; toast(msg, true); return false; }
+function validate(n){
+  const ti = txnIdx(F.txn);
+  if (n === 0) {
+    if (!F.date) return shakeGroup('cDate', 'ກະລຸນາເລືອກວັນທີ');
+    if (!F.period) return shakeGroup('cPeriod', 'ກະລຸນາເລືອກຊ່ວງເວລາ');
+    if (!F.staff) return shakeGroup('cStaff', 'ກະລຸນາເລືອກພະນັກງານ');
+    if (!F.txn) return shakeGroup('cTxn', 'ກະລຸນາເລືອກລາຍການ');
+    ls.set('booth_date', F.date); ls.set('booth_period', F.period); ls.set('booth_staff', F.staff);
+  }
+  if (n === 1 && (ti === 0 || ti === 1)) {
+    if (ti === 0 && !F.accType) return shakeGroup('cAcc', 'ກະລຸນາເລືອກປະເພດບັນຊີ');
+    if (!F.cur) return shakeGroup('cCur', 'ກະລຸນາເລືອກສະກຸນເງິນ');
+    if (!(num(F.amount) > 0)) return bad($('#iAmount'), 'ກະລຸນາໃສ່ຈຳນວນເງິນ');
+  }
+  if (n === 2) {
+    if (!String(F.name).trim()) return bad($('#iName'), 'ກະລຸນາໃສ່ຊື່ລູກຄ້າ / ຮ້ານ');
+    if (ti === 0 && !String(F.acc).trim()) return bad($('#iAcc'), 'ເປີດບັນຊີໃໝ່ ຕ້ອງໃສ່ເລກບັນຊີ');
+  }
+  return true;
+}
+
+function submit(){
+  const btn = $('#bNext'); btn.disabled = true; btn.innerHTML = '<span class="spin" style="display:inline-flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg></span> ກຳລັງບັນທຶກ…';
+  const ti = txnIdx(F.txn);
+  const moneyHidden = (ti === 2 || ti === 3) && !showMoneyForced;
+  const payload = Object.assign({}, F, {
+    amount: moneyHidden || F.amount === '' ? '' : num(F.amount),
+    cur: moneyHidden ? '' : F.cur, accType: moneyHidden ? '' : F.accType,
+    name: F.name.trim(), phone: String(F.phone).trim(), acc: String(F.acc).trim(), village: F.village.trim(), note: F.note.trim()
+  });
+  const isEdit = !!F.row;
+  call('save', payload).then(d => {
+    apply(d);
+    $('#successTxt').innerHTML = `${esc(payload.name)} · ${esc(payload.txn)}<br>${isEdit ? 'ອັບເດດ' : 'ບັນທຶກ'}ລົງແຖວ <b>${d.saved}</b> ຂອງແຖບ 2026`;
+    setStep(3); confetti();
+    if (isEdit) { $('#bMore').textContent = '➕ ບັນທຶກລູກຄ້າໃໝ່'; }
+  }).catch(e => { handleErr(e); btn.disabled = false; btn.textContent = '💾 ບັນທຶກ'; });
+}
+
+/* ---------------- detail ---------------- */
+let curRec = null;
+function openDetail(row){
+  const r = DB.records.find(x => x.row === row); if (!r) return;
+  curRec = r;
+  $('#dTitle').textContent = r.name || 'ລາຍລະອຽດ';
+  const F2 = (l, v, full) => `<div class="${full ? 'full' : ''}"><small>${l}</small><b>${v === '' || v == null ? '—' : v}</b></div>`;
+  $('#dBody').innerHTML = [
+    F2('ລາຍການ', esc(r.txn), true),
+    F2('ວັນທີ', esc(r.date)), F2('ຊ່ວງເວລາ', esc(r.period)),
+    F2('ພະນັກງານ', esc(r.staff)), F2('ປະເພດລູກຄ້າ', esc(r.custType)),
+    F2('ປະເພດບັນຊີ', esc(r.accType)), F2('ຈຳນວນເງິນ', r.amount !== '' ? fmt(r.amount) + ' ' + esc(r.cur) : ''),
+    F2('ທຽບເທົ່າກີບ', r.kip ? fmt(r.kip) : ''), F2('ບໍລິການເສີມ', [r.atm && 'ATM', r.trust && 'LDB Trust', r.qr && 'QR'].filter(Boolean).join(', ')),
+    F2('ເບີໂທ', r.phone ? `<a href="tel:${esc(r.phone)}" style="color:var(--brand)">${esc(r.phone)}</a>` : ''), F2('ເລກບັນຊີ', esc(r.acc)),
+    F2('ບ້ານ', esc(r.village)), F2('ເຄື່ອງຊຳລ້ວຍທີ່ມອບ', esc(r.gift)),
+    F2('ຕາມເກນ (ອັດຕະໂນມັດ)', esc(r.giftRule)), F2('ແຖວໃນ Sheet', r.row),
+    F2('ໝາຍເຫດ', esc(r.note), true)
+  ].join('');
+  const del = $('#bDel'); del.textContent = '🗑 ລຶບ'; del.dataset.arm = '';
+  openModal($('#mDetail'));
+}
+$('#bEdit').onclick = () => curRec && openForm(curRec);
+$('#bDel').onclick = () => {
+  const b = $('#bDel');
+  if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = '⚠️ ກົດອີກຄັ້ງເພື່ອຢືນຢັນ'; setTimeout(() => { if (b.dataset.arm) { b.dataset.arm = ''; b.textContent = '🗑 ລຶບ'; } }, 3500); return; }
+  b.disabled = true; b.textContent = 'ກຳລັງລຶບ…';
+  call('remove', { row: curRec.row }).then(d => { apply(d); closeModal($('#mDetail')); toast('🗑 ລຶບແລ້ວ'); })
+    .catch(handleErr).finally(() => { b.disabled = false; });
+};
+
+/* ---------------- setup / pin ---------------- */
+function openSetup(kind){
+  const pin = kind === 'pin';
+  $('#sTitle').textContent = pin ? '🔒 ໃສ່ລະຫັດ PIN' : 'ເຊື່ອມຕໍ່ Google Sheet';
+  $('#sUrlBox').classList.toggle('hide', pin); $('#sPinBox').classList.toggle('hide', !pin);
+  $('#sDemo').classList.toggle('hide', pin);
+  $('#sOk').textContent = pin ? 'ເຂົ້າໃຊ້' : 'ເຊື່ອມຕໍ່';
+  $('#sUrl').value = apiUrl;
+  $('#sOk').onclick = () => {
+    if (pin) { PIN = $('#sPin').value.trim(); ls.set('booth_pin', PIN); }
+    else {
+      const u = $('#sUrl').value.trim();
+      if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u)) return bad($('#sUrl'), 'URL ບໍ່ຖືກຕ້ອງ');
+      apiUrl = u; ls.set('booth_api', u); MODE = 'http';
+    }
+    closeModal($('#mSetup')); load();
+  };
+  $('#sDemo').onclick = () => { MODE = 'demo'; closeModal($('#mSetup')); load(); };
+  openModal($('#mSetup'));
+}
+
+/* ---------------- confetti ---------------- */
+function confetti(){
+  const cv = $('#confetti'), ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#2778b9','#ff5fa2','#7c5cff','#ffc94d','#22c39a','#ff9f43'];
+  const P = Array.from({ length:140 }, () => ({ x:innerWidth / 2 + (Math.random() - .5) * 120, y:innerHeight * .45, vx:(Math.random() - .5) * 16, vy:-Math.random() * 15 - 5, r:Math.random() * 6 + 4, c:cols[Math.random() * 6 | 0], a:Math.random() * 6, s:Math.random() * .3 - .15 }));
+  let t = 0;
+  (function f(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .45; p.vx *= .99; p.a += p.s;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = Math.max(0, 1 - t / 110); ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); ctx.restore(); });
+    if (++t < 110) requestAnimationFrame(f); else ctx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+/* ---------------- demo backend (ຂໍ້ມູນຕົວຢ່າງ, ບໍ່ບັນທຶກລົງ Sheet) ---------------- */
+const Demo = (() => {
+  const T = (a,b,c,d,e,f) => ({ newAcc:a, qr:b, trust:c, casaOld:d, casaNew:e, atm:f || 0 });
+  const config = {
+    title:'ງານສົມໂພດພຣະພຸດທະຣັດຕະນະມິ່ງ ມ.ຄອບ, 18-20/12/2026',
+    days:[{ label:'18/12 ສຸກ', target:T(12,4,7,40e6,5e6) }, { label:'19/12 ເສົາ', target:T(26,4,15,120e6,10e6) }, { label:'20/12 ອາທິດ', target:T(12,2,8,40e6,5e6) }],
+    targetTotal:T(50,10,30,200e6,20e6), result2025:T(78,18,45,475e6,17298000,24),
+    currencies:[{ code:'LAK', rate:1 }, { code:'THB', rate:640 }, { code:'USD', rate:21500 }, { code:'CNY', rate:2950 }],
+    gifts:[{ name:'ບິກຂຽນ LDB', unit:'ກ້ານ', qty:30 }, { name:'ພັດລົມພົກພາ Mini Fan', unit:'ອັນ', qty:10 }, { name:'ຈອກພາດສະຕິກ', unit:'ໜ່ວຍ', qty:20 }, { name:'ຄັນຮົ່ມ', unit:'ກ້ານ', qty:10 }, { name:'ຜ້າກັນເປື້ອນ', unit:'ຜືນ', qty:15 }],
+    tiers:{ person:[{ min:0, gift:'ບໍ່ຮອດເກນ' }, { min:50000, gift:'ບິກຂຽນ LDB' }, { min:500001, gift:'ພັດລົມພົກພາ Mini Fan' }, { min:1000001, gift:'ຈອກພາດສະຕິກ' }, { min:3000001, gift:'ຄັນຮົ່ມ' }],
+            shop:[{ min:0, gift:'ບໍ່ຮອດເກນ' }, { min:50000, gift:'ບິກຂຽນ LDB' }, { min:500001, gift:'ພັດລົມພົກພາ Mini Fan' }, { min:1000001, gift:'ຜ້າກັນເປື້ອນ' }, { min:3000000, gift:'ຄັນຮົ່ມ' }] },
+    periods:['ເຊົ້າ 06:30-11:30','ສວາຍ 11:30-17:00','ແລງ 17:00-21:00'],
+    staff:['ໂອລີ','ຈັນສະຫຼີ','ນຸດທິດາ','ລັດດາພອນ'],
+    txnTypes:['ເປີດບັນຊີໃໝ່','ມອບເງິນເຂົ້າບັນຊີເກົ່າ','ສະໝັກ LDB Trust ຢ່າງດຽວ','ສະໝັກ QR Trust Pay ຢ່າງດຽວ'],
+    custTypes:['ບຸກຄົນ','ຮ້ານຄ້າ'], accTypes:['ເງິນຝາກປະຢັດ','ເງິນຝາກກະແສລາຍວັນ','ເງິນຝາກປະຈຳ']
+  };
+  const P = config.periods, S = config.staff, X = config.txnTypes, D = config.days.map(d => d.label);
+  let records = [
+    { row:2, date:D[0], period:P[0], staff:S[0], txn:X[0], custType:'ບຸກຄົນ', accType:'ເງິນຝາກປະຢັດ', cur:'LAK', amount:600000, atm:true, trust:true, qr:false, gift:'ພັດລົມພົກພາ Mini Fan', name:'ທ. ສົມພອນ ແກ້ວມະນີ', phone:'02055512345', acc:'0301xxxx0011', village:'ນາແລ', note:'' },
+    { row:3, date:D[0], period:P[1], staff:S[2], txn:X[1], custType:'ຮ້ານຄ້າ', accType:'ເງິນຝາກກະແສລາຍວັນ', cur:'THB', amount:5000, atm:false, trust:false, qr:true, gift:'', name:'ຮ້ານ ນາງ ແກ້ວ', phone:'02099887766', acc:'0301xxxx0042', village:'ຄອບ', note:'' },
+    { row:4, date:D[0], period:P[2], staff:S[3], txn:X[2], custType:'ບຸກຄົນ', accType:'', cur:'', amount:'', atm:false, trust:true, qr:false, gift:'', name:'ນ. ວັນນາ', phone:'', acc:'', village:'ຊຽງແມນ', note:'' },
+    { row:5, date:D[1], period:P[0], staff:S[1], txn:X[0], custType:'ບຸກຄົນ', accType:'ເງິນຝາກປະຢັດ', cur:'LAK', amount:100000, atm:true, trust:false, qr:false, gift:'ບິກຂຽນ LDB', name:'ທ. ບຸນມີ', phone:'02022223333', acc:'0301xxxx0077', village:'ນາແລ', note:'' }
+  ];
+  let next = 6;
+  const summary = [
+    ['ສະຫຼຸບຜົນການລົງການຕະຫຼາດ: ງານສົມໂພດພຣະພຸດທະຣັດຕະນະມິ່ງ ມ.ຄອບ, 18-20 ທັນວາ 2026'], ['ຂໍ້ມູນຈາກແຖບ 2026 (DEMO). ໜ່ວຍບໍລິການ ເມືອງຄອບ, ສາຂານ້ອຍ ບໍ່ແກ້ວ.'], [],
+    ['1. ຜົນງານທຽບເປົ້າໝາຍ'], ['ຕົວຊີ້ວັດ','18/12 ສຸກ','19/12 ເສົາ','20/12 ອາທິດ','ລວມ 3 ມື້','ເປົ້າໝາຍ','% ບັນລຸເປົ້າ','ຜົນງານ ປີ 2025','ທຽບ 2025 (+/-)'],
+    ['ບັນຊີເປີດໃໝ່ (ບັນຊີ)','1','1','-','2','50','4%','78','(76)'], ['QR Trust Pay (ຜູ້ສະໝັກ)','1','-','-','1','10','10%','18','(17)'], ['LDB Trust (ຜູ້ສະໝັກ)','2','-','-','2','30','7%','45','(43)'],
+    ['ລວມ CASA (ກີບ)','3,800,000','100,000','-','3,900,000','220,000,000','2%','492,298,000','(488,398,000)'], ['ບັດ ATM (ໃບ)','1','1','-','2','-','-','24','(22)'], [],
+    ['3. ເຄື່ອງຊຳລ້ວຍ: ເບີກ, ມອບ ແລະ ຍັງເຫຼືອ'], ['ລາຍການ','ເບີກມາ','ມອບລວມ','ຍັງເຫຼືອ'], ['ບິກຂຽນ LDB','30','1','29'], ['ພັດລົມພົກພາ Mini Fan','10','1','9'], ['ລວມ','40','2','38'], [],
+    ['7. ຂໍ້ຄວາມລາຍງານປະຈຳວັນ'], ['ວັນ','ຂໍ້ຄວາມລາຍງານ'], ['18/12 ສຸກ','ລາຍງານຜົນລົງການຕະຫຼາດ ງານສົມໂພດພຣະພຸດທະຣັດຕະນະມິ່ງ ມ.ຄອບ\nວັນທີ: 18/12 ສຸກ\n1) ເປີດບັນຊີໃໝ່: 1 / ເປົ້າ 12 ບັນຊີ\n2) QR Trust Pay: 1 / ເປົ້າ 4\n3) LDB Trust: 2 / ເປົ້າ 7'], [],
+    ['8. ກວດຄວາມຄົບຖ້ວນຂອງຂໍ້ມູນ (ຄວນເປັນ 0 ທຸກແຖວ)'], ['ລາຍການກວດ','ຈຳນວນແຖວ'], ['ມີລາຍການ ແຕ່ບໍ່ໄດ້ເລືອກວັນທີ','0'], ['ເປີດບັນຊີໃໝ່ ແຕ່ຂາດເລກບັນຊີ','0']
+  ];
+  const bundle = () => ({ config, records: records.map(r => Object.assign({}, r, { rate: (config.currencies.find(c => c.code === r.cur) || {}).rate || 0, kip: num(r.amount) * ((config.currencies.find(c => c.code === r.cur) || {}).rate || 0) })), summary });
+  return { call(action, p){ return new Promise(res => setTimeout(() => {
+    if (action === 'save') { const r = Object.assign({}, p); if (!r.row) r.row = next++; records = records.filter(x => x.row !== r.row).concat([r]); return res(Object.assign({ saved:r.row }, bundle())); }
+    if (action === 'remove') { records = records.filter(x => x.row !== p.row); return res(bundle()); }
+    res(bundle());
+  }, 350)); } };
+})();
+
+/* ---------------- boot ---------------- */
+kpiDay = 'init';
+if (MODE === 'setup') { skeleton(); openSetup('url'); }
+else load();
+setInterval(() => { if (document.visibilityState === 'visible' && !$$('.modal.open').length && MODE !== 'setup' && MODE !== 'demo') load(true); }, 60000);
+</script>
+</body>
+</html>
